@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arrows Puzzle Escape 风格生成器</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Arrows Puzzle Escape Style Tool</p>
+        <h1>上传照片，生成迷宫箭头线条图</h1>
+        <p class="subtitle">固定使用你前面确认过的 Prompt 与 4 张参考图：基础线条语法、块面填充、人像处理、复杂细节简化。</p>
+      </div>
+      <button id="showPromptBtn" class="ghost-btn">查看固定 Prompt</button>
+    </section>
+
+    <section class="panel upload-panel">
+      <label class="dropzone" id="dropzone">
+        <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" />
+        <span class="upload-icon">↥</span>
+        <strong>点击或拖拽上传图片</strong>
+        <small>支持 JPG / PNG / WebP，建议人像或主体清晰的照片</small>
+      </label>
+
+      <div class="controls">
+        <label>
+          输出尺寸
+          <select id="sizeSelect">
+            <option value="1024x1536" selected>竖版 1024×1536</option>
+            <option value="1024x1024">方图 1024×1024</option>
+            <option value="1536x1024">横版 1536×1024</option>
+          </select>
+        </label>
+        <label>
+          质量
+          <select id="qualitySelect">
+            <option value="low">快速草稿 low</option>
+            <option value="medium" selected>常规 medium</option>
+            <option value="high">精细 high</option>
+          </select>
+        </label>
+        <label id="accessCodeWrap" class="wide hidden">
+          访问码
+          <input id="accessCode" type="password" placeholder="输入访问码后生成" />
+        </label>
+        <label class="wide">
+          额外微调指令，可不填
+          <textarea id="extraInstruction" rows="3" placeholder="例如：眼睛更开心、花束更简化、头发箭头更密一些，但不要双箭头。"></textarea>
+        </label>
+        <button id="generateBtn" class="primary-btn" disabled>生成箭头图</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel preview-card">
+        <div class="card-head">
+          <h2>原图预览</h2>
+          <span id="fileName" class="muted">未上传</span>
+        </div>
+        <div class="image-box empty" id="previewBox">上传后在这里预览</div>
+      </article>
+
+      <article class="panel preview-card">
+        <div class="card-head">
+          <h2>生成结果</h2>
+          <a id="downloadLink" class="download hidden" download="arrows-style.png">下载 PNG</a>
+        </div>
+        <div class="image-box empty" id="resultBox">生成后在这里显示</div>
+      </article>
+    </section>
+
+    <section class="panel refs-panel">
+      <div class="card-head">
+        <h2>固定参考图</h2>
+        <span class="muted">会随用户图片一起传给图像编辑接口</span>
+      </div>
+      <div id="refs" class="refs"></div>
+    </section>
+  </main>
+
+  <dialog id="promptDialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2>固定 Prompt</h2>
+        <button class="ghost-btn">关闭</button>
+      </div>
+      <pre id="promptText"></pre>
+    </form>
+  </dialog>
+
+  <script src="/script.js"></script>
+</body>
+</html>
